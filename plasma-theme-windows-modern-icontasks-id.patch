@@ -1,0 +1,327 @@
+diff --git a/plasma/applets/org.kde.windowsmodern.icontasks/CMakeLists.txt b/plasma/applets/org.kde.windowsmodern.icontasks/CMakeLists.txt
+index 3a0a9a3..ec83857 100644
+--- a/plasma/applets/org.kde.windowsmodern.icontasks/CMakeLists.txt
++++ b/plasma/applets/org.kde.windowsmodern.icontasks/CMakeLists.txt
+@@ -30,7 +30,7 @@ find_package(PlasmaActivitiesStats REQUIRED)
+ find_package(KSysGuard REQUIRED)
+ find_package(LibNotificationManager REQUIRED)
+ 
+-add_definitions(-DTRANSLATION_DOMAIN=\"plasma_applet_org.kde.plasma.icontasks\")
++add_definitions(-DTRANSLATION_DOMAIN=\"plasma_applet_org.kde.windowsmodern.icontasks\")
+ 
+ set(CMAKE_INCLUDE_CURRENT_DIR ON)
+ include_directories(${CMAKE_CURRENT_BINARY_DIR})
+@@ -47,9 +47,9 @@ kconfig_add_kcfg_files(KCFG_SRCS
+ # Logging category
+ ecm_qt_declare_logging_category(SRC_LOGGING HEADER log_settings.h
+     IDENTIFIER TASKMANAGER_DEBUG
+-    CATEGORY_NAME org.kde.plasma.icontasks
++    CATEGORY_NAME org.kde.windowsmodern.icontasks
+     DEFAULT_SEVERITY Info
+-    DESCRIPTION "plasma applet org.kde.plasma.icontasks"
++    DESCRIPTION "plasma applet org.kde.windowsmodern.icontasks"
+ )
+ 
+ set(CPP_SRCS
+@@ -68,7 +68,7 @@ set(CPP_SRCS
+ # (matching the systemtray build pattern) to preserve subdirectory layout.
+ # Note: generated sources (KCFG, logging) are added via target_sources after
+ # plasma_add_applet creates the target, to avoid empty-variable parsing issues.
+-plasma_add_applet(org.kde.plasma.icontasks
++plasma_add_applet(org.kde.windowsmodern.icontasks
+     CPP_SOURCES
+         backend.cpp
+         backend.h
+@@ -86,9 +86,9 @@ plasma_add_applet(org.kde.plasma.icontasks
+ )
+ 
+ # Add generated sources to the target
+-target_sources(org.kde.plasma.icontasks PRIVATE ${KCFG_SRCS} ${SRC_LOGGING})
++target_sources(org.kde.windowsmodern.icontasks PRIVATE ${KCFG_SRCS} ${SRC_LOGGING})
+ 
+-target_link_libraries(org.kde.plasma.icontasks PRIVATE
++target_link_libraries(org.kde.windowsmodern.icontasks PRIVATE
+     Qt6::Core
+     Qt6::Qml
+     Qt6::Quick
+@@ -110,13 +110,13 @@ target_link_libraries(org.kde.plasma.icontasks PRIVATE
+     PW::LibNotificationManager
+ )
+ 
+-target_include_directories(org.kde.plasma.icontasks PRIVATE
++target_include_directories(org.kde.windowsmodern.icontasks PRIVATE
+     ${CMAKE_CURRENT_BINARY_DIR}
+ )
+ 
+ # Register QML sources with preserved subdirectory layout so relative imports
+ # (import "code/LayoutMetrics.js", etc.) resolve inside the qrc.
+-ecm_target_qml_sources(org.kde.plasma.icontasks
++ecm_target_qml_sources(org.kde.windowsmodern.icontasks
+     SOURCES
+         ${CMAKE_CURRENT_SOURCE_DIR}/contents/ui/AudioStream.qml
+         ${CMAKE_CURRENT_SOURCE_DIR}/contents/ui/ConfigAppearance.qml
+@@ -139,7 +139,7 @@ ecm_target_qml_sources(org.kde.plasma.icontasks
+         ${CMAKE_CURRENT_SOURCE_DIR}/contents/ui/ToolTipInstance.qml
+         ${CMAKE_CURRENT_SOURCE_DIR}/contents/ui/ToolTipWindowMouseArea.qml
+ )
+-ecm_target_qml_sources(org.kde.plasma.icontasks
++ecm_target_qml_sources(org.kde.windowsmodern.icontasks
+     PATH code
+     SOURCES
+         ${CMAKE_CURRENT_SOURCE_DIR}/contents/ui/code/LayoutMetrics.js
+diff --git a/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigAppearance.qml b/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigAppearance.qml
+index 6f19a68..f04fc5b 100644
+--- a/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigAppearance.qml
++++ b/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigAppearance.qml
+@@ -17,7 +17,7 @@ KCMUtils.SimpleKCM {
+ 
+     readonly property bool plasmaPaAvailable: Qt.createComponent("PulseAudio.qml").status === Component.Ready
+     readonly property bool plasmoidVertical: Plasmoid.formFactor === PlasmaCore.Types.Vertical
+-    readonly property bool iconOnly: Plasmoid.pluginName === "org.kde.plasma.icontasks"
++    readonly property bool iconOnly: Plasmoid.pluginName === "org.kde.windowsmodern.icontasks"
+ 
+     property alias cfg_showToolTips: showToolTips.checked
+     property alias cfg_highlightWindows: highlightWindows.checked
+diff --git a/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml b/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml
+index bd4b7cf..b9c169d 100644
+--- a/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml
++++ b/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml
+@@ -104,14 +104,14 @@ KCMUtils.SimpleKCM {
+ 
+         QQC2.CheckBox {
+             id: groupPopups
+-            visible: (Plasmoid.pluginName !== "org.kde.plasma.icontasks")
++            visible: (Plasmoid.pluginName !== "org.kde.windowsmodern.icontasks")
+             text: i18nc("@option:check grouped task", "Combine into single button")
+             enabled: groupingStrategy.currentIndex > 0
+         }
+ 
+         QQC2.CheckBox {
+             id: onlyGroupWhenFull
+-            visible: (Plasmoid.pluginName !== "org.kde.plasma.icontasks")
++            visible: (Plasmoid.pluginName !== "org.kde.windowsmodern.icontasks")
+             text: i18nc("@option:check grouped task","Group only when the Task Manager is full")
+             enabled: groupingStrategy.currentIndex > 0 && groupPopups.checked
+             Accessible.onPressAction: toggle()
+@@ -119,7 +119,7 @@ KCMUtils.SimpleKCM {
+ 
+         Item {
+             Kirigami.FormData.isSection: true
+-            visible: (Plasmoid.pluginName !== "org.kde.plasma.icontasks")
++            visible: (Plasmoid.pluginName !== "org.kde.windowsmodern.icontasks")
+         }
+ 
+         QQC2.ComboBox {
+@@ -161,20 +161,20 @@ KCMUtils.SimpleKCM {
+ 
+         QQC2.CheckBox {
+             id: separateLaunchers
+-            visible: (Plasmoid.pluginName !== "org.kde.plasma.icontasks")
++            visible: (Plasmoid.pluginName !== "org.kde.windowsmodern.icontasks")
+             text: i18nc("@option:check configure task sorting", "Keep launchers separate")
+             enabled: sortingStrategy.currentValue === TaskManager.TasksModel.SortManual
+         }
+ 
+         QQC2.CheckBox {
+             id: hideLauncherOnStart
+-            visible: (Plasmoid.pluginName !== "org.kde.plasma.icontasks")
++            visible: (Plasmoid.pluginName !== "org.kde.windowsmodern.icontasks")
+             text: i18nc("@option:check for icons-and-text task manager", "Hide launchers after application startup")
+         }
+ 
+         Item {
+             Kirigami.FormData.isSection: true
+-            visible: (Plasmoid.pluginName !== "org.kde.plasma.icontasks")
++            visible: (Plasmoid.pluginName !== "org.kde.windowsmodern.icontasks")
+         }
+ 
+         QQC2.CheckBox {
+diff --git a/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml b/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml
+index 887c1d5..94171b5 100644
+--- a/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml
++++ b/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml
+@@ -14,7 +14,7 @@ import org.kde.plasma.extras as PlasmaExtras
+ 
+ import org.kde.taskmanager as TaskManager
+ import org.kde.plasma.private.mpris as Mpris
+-import plasma.applet.org.kde.plasma.icontasks as TaskManagerApplet
++import plasma.applet.org.kde.windowsmodern.icontasks as TaskManagerApplet
+ 
+ PlasmaExtras.Menu {
+     id: menu
+diff --git a/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/GroupDialog.qml b/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/GroupDialog.qml
+index 471c625..7c02974 100644
+--- a/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/GroupDialog.qml
++++ b/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/GroupDialog.qml
+@@ -13,7 +13,7 @@ import org.kde.plasma.core as PlasmaCore
+ import org.kde.plasma.components as PlasmaComponents3
+ import org.kde.kirigami as Kirigami
+ import org.kde.plasma.plasmoid
+-import plasma.applet.org.kde.plasma.icontasks as TaskManagerApplet
++import plasma.applet.org.kde.windowsmodern.icontasks as TaskManagerApplet
+ 
+ PlasmaCore.PopupPlasmaWindow {
+     id: groupDialog
+diff --git a/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/MouseHandler.qml b/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/MouseHandler.qml
+index 74bba84..70b389a 100644
+--- a/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/MouseHandler.qml
++++ b/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/MouseHandler.qml
+@@ -8,7 +8,7 @@ import QtQuick
+ 
+ import org.kde.taskmanager as TaskManager
+ import org.kde.plasma.plasmoid
+-import plasma.applet.org.kde.plasma.icontasks as TaskManagerApplet
++import plasma.applet.org.kde.windowsmodern.icontasks as TaskManagerApplet
+ 
+ DropArea {
+     id: dropArea
+diff --git a/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/Task.qml b/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/Task.qml
+index 9e153ce..f78f9e0 100644
+--- a/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/Task.qml
++++ b/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/Task.qml
+@@ -15,7 +15,7 @@ import org.kde.ksvg as KSvg
+ import org.kde.plasma.extras as PlasmaExtras
+ import org.kde.plasma.components as PlasmaComponents3
+ import org.kde.kirigami as Kirigami
+-import plasma.applet.org.kde.plasma.icontasks as TaskManagerApplet
++import plasma.applet.org.kde.windowsmodern.icontasks as TaskManagerApplet
+ import org.kde.plasma.plasmoid
+ 
+ import org.kde.taskmanager as TaskManager
+@@ -244,7 +244,7 @@ FloatingToolTipArea {
+ 
+     onSmartLauncherEnabledChanged: {
+         if (smartLauncherEnabled && !smartLauncherItem) {
+-            const component = Qt.createComponent("plasma.applet.org.kde.plasma.icontasks", "SmartLauncherItem");
++            const component = Qt.createComponent("plasma.applet.org.kde.windowsmodern.icontasks", "SmartLauncherItem");
+             const smartLauncher = component.createObject(task);
+             component.destroy();
+ 
+diff --git a/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/TaskBadgeOverlay.qml b/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/TaskBadgeOverlay.qml
+index 4dfada9..9d89a4b 100644
+--- a/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/TaskBadgeOverlay.qml
++++ b/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/TaskBadgeOverlay.qml
+@@ -15,7 +15,7 @@ Item {
+     readonly property bool verySmallIcon:
+         icon.width < Kirigami.Units.iconSizes.smallMedium ||
+         icon.height < Kirigami.Units.iconSizes.smallMedium
+-    readonly property bool shiftBadgeDown: (Plasmoid.pluginName === "org.kde.plasma.icontasks") && task.audioStreamIcon !== null
++    readonly property bool shiftBadgeDown: (Plasmoid.pluginName === "org.kde.windowsmodern.icontasks") && task.audioStreamIcon !== null
+     readonly property int badgeMaskY: shiftBadgeDown ? root.height - badgeRect.height : 0
+     readonly property int offset: Math.round(Math.max(Kirigami.Units.smallSpacing / 2, badgeMask.width / 32))
+     readonly property int extraHorizontalOffset: verySmallIcon && badgeRect.text.length > 2 ? -2 : 0
+diff --git a/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/TaskList.qml b/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/TaskList.qml
+index ef8c758..cde7806 100644
+--- a/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/TaskList.qml
++++ b/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/TaskList.qml
+@@ -9,7 +9,7 @@ import QtQuick.Layouts
+ 
+ import org.kde.plasma.plasmoid
+ import org.kde.plasma.core as PlasmaCore
+-import plasma.applet.org.kde.plasma.icontasks as TaskManagerApplet
++import plasma.applet.org.kde.windowsmodern.icontasks as TaskManagerApplet
+ 
+ GridLayout {
+     property bool animating: false
+diff --git a/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/TaskProgressOverlay.qml b/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/TaskProgressOverlay.qml
+index 8db0f4d..892a4cf 100644
+--- a/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/TaskProgressOverlay.qml
++++ b/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/TaskProgressOverlay.qml
+@@ -10,7 +10,7 @@ import QtQuick.Templates as T
+ import org.kde.ksvg as KSvg
+ import org.kde.plasma.plasmoid
+ 
+-import plasma.applet.org.kde.plasma.icontasks as TaskManagerApplet
++import plasma.applet.org.kde.windowsmodern.icontasks as TaskManagerApplet
+ 
+ T.ProgressBar {
+     id: control
+diff --git a/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/code/LayoutMetrics.js b/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/code/LayoutMetrics.js
+index 054de11..73e37f2 100644
+--- a/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/code/LayoutMetrics.js
++++ b/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/code/LayoutMetrics.js
+@@ -10,12 +10,12 @@ const iconMargin = Math.round(Kirigami.Units.smallSpacing / 6);
+ const labelMargin = Kirigami.Units.smallSpacing;
+ 
+ function horizontalMargins() {
+-    const spacingAdjustment = (tasks.plasmoid.pluginName === "org.kde.plasma.icontasks") ? tasks.plasmoid.configuration.iconSpacing : 1
++    const spacingAdjustment = (tasks.plasmoid.pluginName === "org.kde.windowsmodern.icontasks") ? tasks.plasmoid.configuration.iconSpacing : 1
+     return (taskFrame.margins.left + taskFrame.margins.right) * (tasks.vertical ? 1 : spacingAdjustment);
+ }
+ 
+ function verticalMargins() {
+-    const spacingAdjustment = (tasks.plasmoid.pluginName === "org.kde.plasma.icontasks") ? tasks.plasmoid.configuration.iconSpacing : 1
++    const spacingAdjustment = (tasks.plasmoid.pluginName === "org.kde.windowsmodern.icontasks") ? tasks.plasmoid.configuration.iconSpacing : 1
+     return (taskFrame.margins.top + taskFrame.margins.bottom) * (tasks.vertical ? spacingAdjustment : 1);
+ }
+ 
+diff --git a/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/main.qml b/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/main.qml
+index 0850199..7f6e569 100644
+--- a/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/main.qml
++++ b/plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/main.qml
+@@ -18,7 +18,7 @@ import org.kde.kirigami as Kirigami
+ import org.kde.plasma.workspace.trianglemousefilter
+ 
+ import org.kde.taskmanager as TaskManager
+-import plasma.applet.org.kde.plasma.icontasks as TaskManagerApplet
++import plasma.applet.org.kde.windowsmodern.icontasks as TaskManagerApplet
+ import org.kde.plasma.workspace.dbus as DBus
+ 
+ PlasmoidItem {
+diff --git a/plasma/layout-templates/org.kde.windowsmodern.panel/contents/layout.js b/plasma/layout-templates/org.kde.windowsmodern.panel/contents/layout.js
+index b2fc3ec..770258b 100644
+--- a/plasma/layout-templates/org.kde.windowsmodern.panel/contents/layout.js
++++ b/plasma/layout-templates/org.kde.windowsmodern.panel/contents/layout.js
+@@ -54,10 +54,10 @@ var start = panel.addWidget(pick("org.kde.windowsmodern.startmenu", "org.kde.pla
+ start.currentConfigGroup = new Array("General");
+ start.writeConfig("icon", "start-here");
+ 
+-// 3. Icon-only task manager. The Windows Modern fork deliberately reuses
+-//    the stock plugin ID, so this loads the fork when it is installed and
+-//    the stock icons-only task manager otherwise — no separate fallback.
+-var tasks = panel.addWidget("org.kde.plasma.icontasks");
++// 3. Icon-only task manager. The fork uses its own plugin id, so the
++//    stock icons-only task manager stays installed. Fall back to the
++//    stock applet when this one is not present.
++var tasks = panel.addWidget(pick("org.kde.windowsmodern.icontasks", "org.kde.plasma.icontasks"));
+ tasks.currentConfigGroup = new Array("General");
+ // Pinned like Windows 11's default taskbar: File Explorer, the browser,
+ //    the Store (Plasma's preferred file manager and browser, and Discover).
+diff --git a/plasma/look-and-feel/org.kde.windowsmodern.dark/contents/layouts/org.kde.plasma.desktop-layout.js b/plasma/look-and-feel/org.kde.windowsmodern.dark/contents/layouts/org.kde.plasma.desktop-layout.js
+index 5e64843..0d31604 100644
+--- a/plasma/look-and-feel/org.kde.windowsmodern.dark/contents/layouts/org.kde.plasma.desktop-layout.js
++++ b/plasma/look-and-feel/org.kde.windowsmodern.dark/contents/layouts/org.kde.plasma.desktop-layout.js
+@@ -73,10 +73,10 @@ function createWindowsModernPanel(screenId) {
+     start.currentConfigGroup = new Array("General");
+     start.writeConfig("icon", "start-here");
+ 
+-    // 3. Icon-only task manager. The Windows Modern fork deliberately reuses
+-    //    the stock plugin ID, so this loads the fork when it is installed and
+-    //    the stock icons-only task manager otherwise — no separate fallback.
+-    var tasks = panel.addWidget("org.kde.plasma.icontasks");
++    // 3. Icon-only task manager. The fork uses its own plugin id, so the
++    //    stock icons-only task manager stays installed. Fall back to the
++    //    stock applet when this one is not present.
++    var tasks = panel.addWidget(pick("org.kde.windowsmodern.icontasks", "org.kde.plasma.icontasks"));
+     tasks.currentConfigGroup = new Array("General");
+     // Pinned like Windows 11's default taskbar: File Explorer, the browser,
+ //    the Store (Plasma's preferred file manager and browser, and Discover).
+diff --git a/plasma/look-and-feel/org.kde.windowsmodern.light/contents/layouts/org.kde.plasma.desktop-layout.js b/plasma/look-and-feel/org.kde.windowsmodern.light/contents/layouts/org.kde.plasma.desktop-layout.js
+index 5e64843..0d31604 100644
+--- a/plasma/look-and-feel/org.kde.windowsmodern.light/contents/layouts/org.kde.plasma.desktop-layout.js
++++ b/plasma/look-and-feel/org.kde.windowsmodern.light/contents/layouts/org.kde.plasma.desktop-layout.js
+@@ -73,10 +73,10 @@ function createWindowsModernPanel(screenId) {
+     start.currentConfigGroup = new Array("General");
+     start.writeConfig("icon", "start-here");
+ 
+-    // 3. Icon-only task manager. The Windows Modern fork deliberately reuses
+-    //    the stock plugin ID, so this loads the fork when it is installed and
+-    //    the stock icons-only task manager otherwise — no separate fallback.
+-    var tasks = panel.addWidget("org.kde.plasma.icontasks");
++    // 3. Icon-only task manager. The fork uses its own plugin id, so the
++    //    stock icons-only task manager stays installed. Fall back to the
++    //    stock applet when this one is not present.
++    var tasks = panel.addWidget(pick("org.kde.windowsmodern.icontasks", "org.kde.plasma.icontasks"));
+     tasks.currentConfigGroup = new Array("General");
+     // Pinned like Windows 11's default taskbar: File Explorer, the browser,
+ //    the Store (Plasma's preferred file manager and browser, and Discover).
